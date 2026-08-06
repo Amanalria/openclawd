@@ -96,6 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Hand-written notes on agentic AI, real workflows, and how tools like ChatGPT, Claude, Gemini, Cursor and Lovable are actually used.",
       },
       { name: "author", content: "Aman Alria" },
+      { name: "google-site-verification", content: "og98GSFzu526BgUoNuI1T8pofHTRU2rJXAQ0byy85RA" },
       { property: "og:site_name", content: "OpenClawd" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
