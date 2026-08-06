@@ -122,6 +122,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3637142912999396",
         crossOrigin: "anonymous",
       },
+      {
+        async: true,
+        src: "https://www.googletagmanager.com/gtag/js?id=G-530713874",
+      },
+      {
+        children: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-530713874');
+        `,
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -146,6 +158,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    const sendPageView = () => {
+      if (typeof window !== "undefined" && (window as any).gtag) {
+        (window as any).gtag("event", "page_view", {
+          page_path: window.location.pathname,
+          page_title: document.title,
+        });
+      }
+    };
+
+    const unsubscribe = router.subscribe("onResolved", sendPageView);
+    return () => unsubscribe();
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>
