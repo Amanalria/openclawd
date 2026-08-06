@@ -97,7 +97,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Aman Alria" },
       { name: "google-site-verification", content: "og98GSFzu526BgUoNuI1T8pofHTRU2rJXAQ0byy85RA" },
-      { name: "google-adsense-account", content: "ca-pub-3637142912999396" },
       { property: "og:site_name", content: "OpenClawd" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -117,11 +116,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
-      {
-        async: true,
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3637142912999396",
-        crossOrigin: "anonymous",
-      },
       {
         async: true,
         src: "https://www.googletagmanager.com/gtag/js?id=G-530713874",
